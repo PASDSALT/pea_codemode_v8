@@ -1,0 +1,31 @@
+# The directory Mix will write compiled artifacts to.
+/_build/
+
+# If you run "mix test --cover", coverage assets end up here.
+/cover/
+
+# The directory Mix downloads your dependencies sources to.
+/deps/
+
+# Where third-party dependencies like ExDoc output generated docs.
+/doc/
+
+# Temporary files, for example, from tests.
+/tmp/
+
+# If the VM crashes, it generates a dump, let's ignore it too.
+erl_crash.dump
+
+# Also ignore archive artifacts (built via "mix archive.build").
+*.ez
+
+# Ignore package tarball (built via "mix hex.build").
+pea_codemode_v8-*.tar
+
+# Dialyzer PLTs. Rebuilt whenever the Erlang or Elixir version changes.
+/priv/plts/*.plt
+/priv/plts/*.plt.hash
+
+# cargo's build output, and the host binary `mix compile` copies from it.
+/native/target/
+/priv/codemode-host

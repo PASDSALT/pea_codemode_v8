@@ -1,0 +1,9 @@
+[package]
+name = "pea-v8-host"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+serde_json = "1.0.151"
+v8 = "152.2.0"
