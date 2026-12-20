@@ -84,7 +84,15 @@ defmodule PeaCodemodeV8.MixProject do
   def project do
     [
       app: :pea_codemode_v8,
-      version: "0.1.0",
+      version: "0.1.1",
+      description: "Run JavaScript tool calls for Pea in a V8 isolate hosted by Rust.",
+      source_url: "https://github.com/PASDSALT/pea_codemode_v8",
+      package: [
+        licenses: ["MIT"],
+        links: %{"GitHub" => "https://github.com/PASDSALT/pea_codemode_v8"},
+        files:
+          ~w(lib mix.exs README.md LICENSE .formatter.exs examples native/Cargo.toml native/Cargo.lock native/src)
+      ],
       elixir: "~> 1.20",
       compilers: [:pea_v8_host | Mix.compilers()],
       start_permanent: Mix.env() == :prod,
@@ -107,7 +115,7 @@ defmodule PeaCodemodeV8.MixProject do
 
   defp deps do
     [
-      {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
+      {:pea, "~> 0.1.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       # :test too, so the `docs` step of `mix check` (preferred env: test) can run.
@@ -130,7 +138,7 @@ defmodule PeaCodemodeV8.MixProject do
   end
 
   defp docs do
-    [main: "readme", extras: ["README.md"]]
+    [main: "readme", source_ref: "v0.1.1", extras: ["README.md"]]
   end
 
   defp dialyzer do

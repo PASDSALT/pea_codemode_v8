@@ -20,7 +20,7 @@ Pea's `Pea.Tool.Codemode` lets a model replace those round trips with one JavaSc
 
 ### Components
 
-- **`native/` (`pea-v8-host`)** — Small Rust host embedding V8 through `v8 = "152.2.0"` (plus `anyhow` and `serde_json`), compiled automatically during `mix compile` via `cargo build --release --locked` and installed at `priv/codemode-host` inside the built Elixir application. It speaks Pea's [codemode runtime protocol v1](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/reference/codemode-runtime-protocol.md) over stdin/stdout and reports its engine version as `V8 <version>` (`V8 15.2.124.1-rusty` with crate `152.2.0`).
+- **`native/` (`pea-v8-host`)** — Small Rust host embedding V8 through `v8 = "152.2.0"` (plus `anyhow` and `serde_json`), compiled automatically during `mix compile` via `cargo build --release --locked` and installed at `priv/codemode-host` inside the built Elixir application. It speaks Pea's [codemode runtime protocol v1](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/reference/codemode-runtime-protocol.md) over stdin/stdout and reports its engine version as `V8 <version>` (`V8 15.2.124.1-rusty` with crate `152.2.0`).
 - **`Pea.Codemode.V8`** — Elixir module implementing `Pea.Codemode.Runtime` (`Pea.Codemode.V8.command/1`), returning the path to the built `priv/codemode-host` binary for `Pea.Codemode.Client` and `Pea.Tool.Codemode`.
 
 ### Scripts vs. the tools they invoke
@@ -53,15 +53,15 @@ Add `:pea` and `:pea_codemode_v8` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
-    {:pea_codemode_v8, github: "PASDSALT/pea_codemode_v8", tag: "v0.1.0"}
+    {:pea, "~> 0.1.1"},
+    {:pea_codemode_v8, "~> 0.1.1"}
   ]
 end
 ```
 
 ### Run the standalone offline example (no `llama-server` or API keys needed)
 
-From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_codemode_v8/blob/v0.1.0/examples/offline.exs). It executes a JavaScript script through `Pea.Tool.Codemode` that calls `Pea.Tool.Read` on itself, prints its line count, and returns a boolean—making no model calls:
+From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_codemode_v8/blob/v0.1.1/examples/offline.exs). It executes a JavaScript script through `Pea.Tool.Codemode` that calls `Pea.Tool.Read` on itself, prints its line count, and returns a boolean—making no model calls:
 
 ```sh
 mix deps.get --check-locked
@@ -97,7 +97,7 @@ To inspect the installed host binary path in the built application, call `Pea.Co
 # args:       []
 ```
 
-See Pea's [How to batch tool calls with codemode](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-batch-tool-calls-with-codemode.md) guide for full session usage and structured tool outputs.
+See Pea's [How to batch tool calls with codemode](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-batch-tool-calls-with-codemode.md) guide for full session usage and structured tool outputs.
 
 ### Run the test suite and checks
 
@@ -114,10 +114,10 @@ cargo fmt --manifest-path native/Cargo.toml --check
 
 ## License and dependencies
 
-The [MIT License](https://github.com/PASDSALT/pea_codemode_v8/blob/v0.1.0/LICENSE) covers this repository's original Elixir and Rust code, tests, examples, and documentation.
+The [MIT License](https://github.com/PASDSALT/pea_codemode_v8/blob/v0.1.1/LICENSE) covers this repository's original Elixir and Rust code, tests, examples, and documentation.
 
 Mix and Cargo fetch dependencies separately, each under its own license:
 
-- **Elixir runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, pinned at `v0.1.0`), along with Pea's Hex dependencies.
+- **Elixir runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`), along with Pea's Hex dependencies.
 - **Elixir development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).
 - **Rust host (`native/`):** `v8` (`152.2.0`, which downloads and links prebuilt V8 `15.2.124.1-rusty`), `anyhow`, and `serde_json` (plus their transitive crates), locked in `native/Cargo.lock`.
